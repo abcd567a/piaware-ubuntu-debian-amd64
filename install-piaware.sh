@@ -247,4 +247,7 @@ echo ""
 echo -e "\e[1;39mIf you dont already have a feeder-id, please go to Flightaware Claim page while loggedin \e[0;39m"
 echo -e "\e[94m    https://flightaware.com/adsb/piaware/claim \e[39m"
 echo ""
+echo -e "\e[1;32mSource code and compiled .deb package are saved in:\e[0;39m"
+echo -e "\e[1;33m    ${INSTALL_DIRECTORY}/piaware_builder \e[0;39m"
+echo ""
 
