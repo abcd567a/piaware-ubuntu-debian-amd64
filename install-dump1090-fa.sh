@@ -163,7 +163,7 @@ echo -e "\e[31mREBOOT Computer \e[39m"
 echo -e "\e[31mREBOOT Computer \e[39m"
 echo ""
 echo -e "\e[1;32mSource code and compiled .deb package are saved in:\e[0;39m"
-echo -e "\e[1;33m    ${INSTALL_DIRECTORY}/piaware_builder \e[0;39m"
+echo -e "\e[1;33m    ${INSTALL_DIRECTORY}/dump1090 \e[0;39m"
 echo ""
 
 
