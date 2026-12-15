@@ -6,7 +6,8 @@ apt update
 set -e
 trap 'echo "[ERROR] Error in line $LINENO when executing: $BASH_COMMAND"' ERR
 
-INSTALL_DIRECTORY=${PWD}
+INSTALL_DIRECTORY="/usr/local/adsb"
+mkdir -p "${INSTALL_DIRECTORY}"
 
 apt install -y lsb-release
 
