@@ -130,7 +130,7 @@ echo -e "\e[32mBuilding dump1090-fa package\e[39m"
 ./prepare-build.sh ${OS_EQV_VERSION}
 cd ${INSTALL_DIRECTORY}/dump1090/package-${OS_EQV_VERSION}
 
-if [[ ${OS_VERSION} == forky ]]; then
+if [[ ${OS_VERSION} == forky || ${OS_VERSION} == tenacious ]]; then
     sed -i 's/char strFl\[7\]/char strFl[16]/g' interactive.c
 fi
 
