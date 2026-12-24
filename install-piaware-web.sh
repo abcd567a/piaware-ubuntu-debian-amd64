@@ -106,6 +106,14 @@ echo -e "\e[32mInstalling piaware-web package \e[39m"
 cd ../
 dpkg -i piaware-web_${VER}_all.deb
 service lighttpd force-reload
+if [[ `ps --no-headers -o comm 1` == "systemd" ]]; then
+   systemctl enable lighttpd
+   systemctl restart lighttpd
+else
+   update-rc.d lighttpd defaults
+   service lighttpd restart
+fi
+
 echo ""
 echo -e "\e[32mPIAWARE-WEB INSTALLATION COMPLETED \e[39m"
 echo ""
