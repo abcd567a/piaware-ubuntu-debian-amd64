@@ -154,6 +154,8 @@ else
    sudo chmod +x /etc/init.d/dump1090-fa
    update-rc.d dump1090-fa defaults
    /etc/init.d/dump1090-fa start
+   update-rc.d lighttpd defaults
+   service lighttpd restart
 fi
 
 echo ""
