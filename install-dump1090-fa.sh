@@ -32,7 +32,7 @@ elif [[ ${OS_VERSION} == trixie ]]; then
   OS_EQV_VERSION=trixie
 elif [[ ${OS_VERSION} == forky ]]; then
   OS_EQV_VERSION=trixie
-  
+
 ## UBUNTU
 elif [[ ${OS_VERSION} == bionic ]]; then
   OS_EQV_VERSION=stretch
@@ -72,7 +72,13 @@ elif [[ ${OS_ID} == Kali && ${OS_RELEASE%.*} == 2023 ]]; then
   OS_EQV_VERSION=bookworm
 elif [[ ${OS_ID} == Kali && ${OS_RELEASE%.*} == 2024 ]]; then
   OS_EQV_VERSION=bookworm
-  
+
+## Devuan
+elif [[ ${OS_VERSION} == excalibur ]]; then
+  OS_EQV_VERSION=trixie
+elif [[ ${OS_VERSION} == freia ]]; then
+  OS_EQV_VERSION=trixie
+
 ## ANY OTHER
 else
    echo -e "\e[01;31mdont know how to install on" ${OS_ID} ${OS_RELEASE} ${OS_VERSION} "\e[39m"
@@ -130,7 +136,7 @@ echo -e "\e[32mBuilding dump1090-fa package\e[39m"
 ./prepare-build.sh ${OS_EQV_VERSION}
 cd ${INSTALL_DIRECTORY}/dump1090/package-${OS_EQV_VERSION}
 
-if [[ ${OS_VERSION} == forky || ${OS_VERSION} == tenacious ]]; then
+if [[ ${OS_VERSION} == forky || ${OS_VERSION} == tenacious || ${OS_VERSION} == freia ]]; then
     sed -i 's/char strFl\[7\]/char strFl[16]/g' interactive.c
 fi
 
