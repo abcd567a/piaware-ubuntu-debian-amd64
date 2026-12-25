@@ -18,7 +18,8 @@ OS_VERSION=`lsb_release -sc`
 OS_EQV_VERSION=""
 
 echo -e "\e[35mDETECTED OS VERSION" ${OS_ID} ${OS_RELEASE} ${OS_VERSION}  "\e[39m"
-
+sleep 3
+echo " "
 ## DEBIAN, MX-Linux and antiX
 if [[ ${OS_VERSION} == stretch ]]; then
   OS_EQV_VERSION=stretch
@@ -78,7 +79,7 @@ elif [[ ${OS_ID} == Kali && ${OS_RELEASE%.*} == 2024 ]]; then
 ## Devuan
 elif [[ ${OS_VERSION} == excalibur ]]; then
   OS_EQV_VERSION=trixie
-elif [[ ${OS_VERSION} == freia ]]; then
+elif [[ ${OS_VERSION} == "freia ceres" ]]; then
   OS_EQV_VERSION=trixie
 
 ## ANY OTHER
@@ -119,7 +120,7 @@ libboost-regex-dev \
 libboost-filesystem-dev \
 patchelf
 ## FORKY, TENACIOUS & Freia: Workaround 1 of 3 (missing libboost-system-dev)
-if [[ `lsb_release -sc` == forky || `lsb_release -sc` == tenacious || `lsb_release -sc` == freia ]]; then
+if [[ `lsb_release -sc` == forky || `lsb_release -sc` == tenacious || `lsb_release -sc` == "freia ceres" ]]; then
    apt install -y libboost-dev;
 else
    apt install -y libboost-system-dev;
@@ -184,8 +185,8 @@ apt-mark hold tcl-tls
 
 fi
 
-echo -e "\e[1;36mBUILDING PIAWARE PACKAGE USING VERSION" ${OS_VERSION} "\e[0;39m"
-sleep 3
+echo -e "\e[1;36mBUILDING PIAWARE PACKAGE USING VERSION" ${OS_EQV_VERSION} "\e[0;39m"
+sleep 2
 
 cd ${INSTALL_DIRECTORY}
 
@@ -205,12 +206,12 @@ sleep 3
 cd ${INSTALL_DIRECTORY}/piaware_builder/package-${OS_EQV_VERSION}
 
 ## FORKY, TENACIOUS & Freia: Workaround part 2 of 3 (c_rehash error)
-if [[ `lsb_release -sc` == forky || `lsb_release -sc` == tenacious || `lsb_release -sc` == freia ]]; then
+if [[ `lsb_release -sc` == forky || `lsb_release -sc` == tenacious || `lsb_release -sc` == "freia ceres" ]]; then
   sed -i 's/c_rehash/openssl rehash/g' piaware/package/Makefile
 fi
 
 ## FORKY, TENACIOUS & Freia: Workaround part 3 of 3 (missing libboost-system-dev)
-if [[ `lsb_release -sc` == forky || `lsb_release -sc` == tenacious || `lsb_release -sc` == freia ]]; then
+if [[ `lsb_release -sc` == forky || `lsb_release -sc` == tenacious || `lsb_release -sc` == "freia ceres" ]]; then
   sed -i 's/libboost-system-dev/libboost-dev/' debian/control
 fi
 
