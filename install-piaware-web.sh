@@ -68,6 +68,12 @@ elif [[ ${OS_ID} == Kali && ${OS_RELEASE%.*} == 2023 ]]; then
 elif [[ ${OS_ID} == Kali && ${OS_RELEASE%.*} == 2024 ]]; then
   OS_VERSION=bookworm
 
+## Devuan
+elif [[ ${OS_VERSION} == excalibur ]]; then
+  OS_EQV_VERSION=trixie
+elif [[ ${OS_VERSION} == freia ]]; then
+  OS_EQV_VERSION=trixie
+
 ## ANY OTHER
 else
    echo -e "\e[01;31mdont know how to install on" ${OS_ID} ${OS_RELEASE} ${OS_VERSION} "\e[39m"
