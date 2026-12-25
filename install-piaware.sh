@@ -11,7 +11,7 @@ mkdir -p "${INSTALL_DIRECTORY}"
 
 apt install -y lsb-release
 
-## Detect OS 
+## Detect OS
 OS_ID=`lsb_release -si`
 OS_RELEASE=`lsb_release -sr`
 OS_VERSION=`lsb_release -sc`
@@ -65,8 +65,6 @@ elif [[ ${OS_VERSION} == faye ]]; then
 elif [[ ${OS_VERSION} == gigi ]]; then
   OS_EQV_VERSION=trixie
 
-  
-  
 ## KALI LINUX
 elif [[ ${OS_ID} == Kali && ${OS_RELEASE%.*} == 2021 ]]; then
   OS_EQV_VERSION=buster
@@ -76,6 +74,12 @@ elif [[ ${OS_ID} == Kali && ${OS_RELEASE%.*} == 2023 ]]; then
   OS_EQV_VERSION=bookworm
 elif [[ ${OS_ID} == Kali && ${OS_RELEASE%.*} == 2024 ]]; then
   OS_EQV_VERSION=bookworm
+
+## Devuan
+elif [[ ${OS_VERSION} == excalibur ]]; then
+  OS_EQV_VERSION=trixie
+elif [[ ${OS_VERSION} == freia ]]; then
+  OS_EQV_VERSION=trixie
 
 ## ANY OTHER
 else
@@ -96,7 +100,7 @@ devscripts
 
 echo -e "\e[1;32mInstalling Build dependencies \e[0;39m"
 sleep 3
-#Build-Depends: 
+#Build-Depends:
 apt install -y \
 debhelper \
 tcl8.6-dev \
@@ -114,8 +118,8 @@ libboost-program-options-dev \
 libboost-regex-dev \
 libboost-filesystem-dev \
 patchelf
-## FORKY & TENACIOUS: Workaround 1 of 3 (missing libboost-system-dev)
-if [[ `lsb_release -sc` == forky || `lsb_release -sc` == tenacious ]]; then
+## FORKY, TENACIOUS & Freia: Workaround 1 of 3 (missing libboost-system-dev)
+if [[ `lsb_release -sc` == forky || `lsb_release -sc` == tenacious || `lsb_release -sc` == freia ]]; then
    apt install -y libboost-dev;
 else
    apt install -y libboost-system-dev;
@@ -134,7 +138,7 @@ itcl3 \
 rsyslog
 
 if [[ ${OS_EQV_VERSION} == trixie || ${OS_EQV_VERSION} == noble ]]; then
-  apt install -y python3-pyasyncore 
+  apt install -y python3-pyasyncore
 fi
 
 if [[ ${OS_EQV_VERSION} == bookworm || ${OS_EQV_VERSION} == trixie || ${OS_EQV_VERSION} == noble ]]; then
@@ -162,7 +166,7 @@ sleep 3
 git clone --depth 1 https://github.com/flightaware/tcltls-rebuild
 cd  ${INSTALL_DIRECTORY}/tcltls-rebuild
 echo -e "\e[32mbuilding tcl-tls package \e[39m"
-if [[ ${OS_EQV_VERSION} == bookworm || ${OS_EQV_VERSION} == jammy ]]; then 
+if [[ ${OS_EQV_VERSION} == bookworm || ${OS_EQV_VERSION} == jammy ]]; then
   ./prepare-build.sh bullseye
   cd package-bullseye
   dpkg-buildpackage -b --no-sign
@@ -200,17 +204,17 @@ sleep 3
 ./sensible-build.sh ${OS_EQV_VERSION}
 cd ${INSTALL_DIRECTORY}/piaware_builder/package-${OS_EQV_VERSION}
 
-## FORKY & TENACIOUS: Workaround part 2 of 3 (c_rehash error)
-if [[ `lsb_release -sc` == forky || `lsb_release -sc` == tenacious ]]; then
+## FORKY, TENACIOUS & Freia: Workaround part 2 of 3 (c_rehash error)
+if [[ `lsb_release -sc` == forky || `lsb_release -sc` == tenacious || `lsb_release -sc` == freia ]]; then
   sed -i 's/c_rehash/openssl rehash/g' piaware/package/Makefile
 fi
 
-## FORKY & TENACIOUS: Workaround part 3 of 3 (missing libboost-system-dev)
-if [[ `lsb_release -sc` == forky || `lsb_release -sc` == tenacious ]]; then
-sed -i 's/libboost-system-dev/libboost-dev/' debian/control
+## FORKY, TENACIOUS & Freia: Workaround part 3 of 3 (missing libboost-system-dev)
+if [[ `lsb_release -sc` == forky || `lsb_release -sc` == tenacious || `lsb_release -sc` == freia ]]; then
+  sed -i 's/libboost-system-dev/libboost-dev/' debian/control
 fi
 
-dpkg-buildpackage -b --no-sign 
+dpkg-buildpackage -b --no-sign
 PIAWARE_VER=$(grep "Version:" debian/piaware/DEBIAN/control | sed 's/^Version: //')
 
 echo -e "\e[1;32mInstalling piaware package\e[0;39m"
